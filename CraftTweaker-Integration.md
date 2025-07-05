@@ -1,5 +1,8 @@
 Allows extra control over properties via CraftTweaker and GameStages.
 
+# New API
+API recommended for use in versions 1.0.11.11 and later
+
 ## Import : 
 ```ZenScript
 import mods.champion.Champions;
