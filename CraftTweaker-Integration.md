@@ -8,7 +8,7 @@ Note that the champion package does not have an "s". This is required for backwa
 
 ## Champion Mob Stages
 ```ZenScript
-Champions.addStage(String stage, IEntityDefinition entity, @Optional int dimension);
+Champions.addStage(String stage, string entity, @Optional int dimension);
 Champions.addStage(String stage, int tier, @Optional int dimension);
 ```
 Prevents a rank from being applied if the player doesn't have the given stage. 
