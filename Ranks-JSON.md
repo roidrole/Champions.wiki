@@ -29,6 +29,16 @@ The **growthFactor** field holds an integer value that controls the multiplier g
 
 The **chance** field holds a decimal number between 0.0 and 1.0 that controls how often each rank will spawn. **Note that each chance is multiplicative.** For example, lowering the chance for any given tier will also lower the chance for all tiers above it. This is because this chance is applied to every successive tier when the champion spawns.
 
+## Dimensions
+`"dimensions": <list of integers>`
+
+The **dimensions** field holds a list of dimension id used as a blacklist/whitelist when determining if the given rank can spawn there. Note that setting a rank unable to be spawned in a dimension will not affect the chances of the next ranks (the multiplicativity mentioned earlier is broken).
+
+## dimensionsIsWhitelist
+`"dimensionsIsWhitelist": <true or false>`
+
+The **dimensionsIsWhitelist** fields determined whether the dimensions field should be treated as a whitelist (only spawn in these dimensions) or a blacklist (do not spawn in these dimensions)
+
 ## Potions
 `"potions": <list of potions>`
 
