@@ -1,6 +1,13 @@
+# Overview
 Allows extra control over properties via CraftTweaker and GameStages.
 
-# New API
+File Contents :
+- CraftTweaker API
+- Custom Affixes
+- IAffix
+- Old API
+
+# CraftTweaker API
 API recommended for use in versions 1.0.11.11 and later
 
 ## Import : 
@@ -24,6 +31,68 @@ Champions.setRankAttributor(function(entity as IEntityLiving) as int);
 ```
 The int returned should be the rank of this mob. Return 0 if they shouldn't be a champion. Calling this function overwrites GameStages integration, dimensions and per-rank chances
 
+# Custom Affixes
+**This part is for the CraftTweaker way to generate affixes. If you are a mod dev, look at Custom-Affixes**
+
+The way to generate affixes is quite similar to ContentTweaker's item generation. It uses a builder which can be used to set the desired properties before registering.
+
+
+## Import :
+```ZenScript
+import mods.champion.AffixBuilder;
+```
+
+There is only one static method, the one for creating a new affix and returns it : 
+```ZenScript
+AffixBuilder myAffix = AffixBuilder.createAffix(identifier as string, category as string, @Optional tier as int);
+```
+The accepted categories are "attack", "defense" and "cc"
+
+With this AffixFactory (really an AffixRepresentation), you can set the following parameters : 
+
+Note that CTChampionEventHandler\<Event\> is a ```function(entity as EntityLiving, chp as IChampionship, event as Event)```, where Event is replaced by any Event type
+
+| Method          | Parameter                                                | Description                                                                                                                |
+|-----------------|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
+| onInitialSpawn  | function(entity as EntityLiving, chp as IChampionship)   | Called when the affix is applied to the entity. Used for, as an example, custom entity tasks.                              |
+| onJoinWorld     | CTChampionEventHandler\<EntityJoinWorldEvent\>           |                                                                                                                            |
+| onUpdate        | CTChampionEventHandler\<LivingEvent.LivingUpdateEvent\>  | Called every tick                                                                                                          |
+| onAttack        | CTChampionEventHandler\<LivingAttackEvent\>              | Called during a LivingAttackEvent if this champion is attacking                                                            |
+| onAttacked      | CTChampionEventHandler\<LivingAttackEvent\>              | Called during a LivingAttackEvent if this champion is the target                                                           |
+| onHurt          | CTChampionEventHandler\<LivingHurtEvent\>                |
+| onHealed        | CTChampionEventHandler\<LivingHealEvent\>                |
+| onDamaged       | CTChampionEventHandler\<LivingDamageEvent\>              |
+| onDeath         | CTChampionEventHandler\<LivingDeathEvent\>               |
+| onKnockback     | CTChampionEventHandler\<LivingKnockBackEvent\>           |                                                                                               
+| canApply        | function(entity as EntityLiving) as bool                 | Is run before the first time an entity obtains this affix (result is cached). Returns if this entity is allowed this affix |
+| compatibleWith  | function(affix IAffix) as bool                           | Run once on startup with every other IAffix (cached result). Prevents incompatible affixes from being applied to mobs      |
+
+
+And don't forget to!
+```ZenScript
+m̀yAffix.register();
+```
+
+# IAffix Class
+## Import :
+```ZenScript
+import mods.champion.IAffix;
+```
+Static Methods:
+
+| Method   | Parameter            | Description                         |
+|----------|----------------------|-------------------------------------|
+| getAffix | ordinal as int       | Gets an affix by internal number id |
+| getAffix | identifier as string | Gets an affix by identifier         |
+
+Instance methods : 
+
+| Method                    | Parameters | Description                                                        |
+|---------------------------|------------|--------------------------------------------------------------------|
+| getIdentifier             | None       | Get the identifier of this IAffix                                  |
+| Any method of the builder | See above  | Executes the function set in the builder                           |
+| getTier                   | None       | returns the tier of this affix                                     |
+| getCategory               | None       | Returns a category string. Values are "attack", "defense" and "cc" |
 
 # Old API
 API that was in Champions before v.1.0.11.11 kept for backward-compatibility sake
