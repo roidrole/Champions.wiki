@@ -24,6 +24,19 @@ Champions.setRankAttributor(function(entity as IEntityLiving) as int);
 ```
 The int returned should be the rank of this mob. Return 0 if they shouldn't be a champion. Calling this function overwrites GameStages integration, dimensions and per-rank chances
 
+# Affix-specific
+
+## Infested
+
+### Import : 
+```ZenScript
+import mods.champion.affixes.Infested;
+```
+
+| Methods                | Parameters                                       | Description                                         |
+|------------------------|--------------------------------------------------|-----------------------------------------------------|
+| addParasiteOverride    | host as ILivingEntity, parasite as ILivingEntity | The specified host will have the specified parasite |
+| removeParasiteOverride | host as ILivingEntity                            | The specified host will have silverfish as parasite |
 
 # Old API
 API that was in Champions before v.1.0.11.11 kept for backward-compatibility sake
