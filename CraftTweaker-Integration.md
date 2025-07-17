@@ -51,22 +51,24 @@ The accepted categories are "attack", "defense" and "cc"
 
 With this AffixFactory (really an AffixRepresentation), you can set the following parameters : 
 
-Note that CTChampionEventHandler\<Event\> is a ```function(entity as EntityLiving, chp as IChampionship, event as Event)```, where Event is replaced by any Event type
+Note that CTChampionEventHandler\<Event\> is a ```function(entity as EntityLiving, chp as IChampionship, event as Event)```, where Event is replaced by any Event type. 
 
-| Method          | Parameter                                                | Description                                                                                                                |
-|-----------------|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
-| onInitialSpawn  | function(entity as EntityLiving, chp as IChampionship)   | Called when the affix is applied to the entity. Used for, as an example, custom entity tasks.                              |
-| onJoinWorld     | CTChampionEventHandler\<EntityJoinWorldEvent\>           |                                                                                                                            |
-| onUpdate        | CTChampionEventHandler\<LivingEvent.LivingUpdateEvent\>  | Called every tick                                                                                                          |
-| onAttack        | CTChampionEventHandler\<LivingAttackEvent\>              | Called during a LivingAttackEvent if this champion is attacking                                                            |
-| onAttacked      | CTChampionEventHandler\<LivingAttackEvent\>              | Called during a LivingAttackEvent if this champion is the target                                                           |
-| onHurt          | CTChampionEventHandler\<LivingHurtEvent\>                |
-| onHealed        | CTChampionEventHandler\<LivingHealEvent\>                |
-| onDamaged       | CTChampionEventHandler\<LivingDamageEvent\>              |
-| onDeath         | CTChampionEventHandler\<LivingDeathEvent\>               |
-| onKnockback     | CTChampionEventHandler\<LivingKnockBackEvent\>           |                                                                                               
-| canApply        | function(entity as EntityLiving) as bool                 | Is run before the first time an entity obtains this affix (result is cached). Returns if this entity is allowed this affix |
-| compatibleWith  | function(affix IAffix) as bool                           | Run once on startup with every other IAffix (cached result). Prevents incompatible affixes from being applied to mobs      |
+The Event here aren't CT events for Java reasons, but should be functionally equivalent. They are all in the package mods.champion.events
+
+| Method          | Parameter                                              | Description                                                                                                                |
+|-----------------|--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
+| onInitialSpawn  | function(entity as EntityLiving, chp as IChampionship) | Called when the affix is applied to the entity. Used for, as an example, custom entity tasks.                              |
+| onJoinWorld     | CTChampionEventHandler\<JoinWorldEvent\>               |                                                                                                                            |
+| onUpdate        | CTChampionEventHandler\<LivingEvent\>                  | Called every tick                                                                                                          |
+| onAttack        | CTChampionEventHandler\<AttackEvent\>                  | Called during a LivingAttackEvent if this champion is attacking                                                            |
+| onAttacked      | CTChampionEventHandler\<AttackEvent\>                  | Called during a LivingAttackEvent if this champion is the target                                                           |
+| onHurt          | CTChampionEventHandler\<HurtEvent\>                    |
+| onHealed        | CTChampionEventHandler\<HealEvent\>                    |
+| onDamaged       | CTChampionEventHandler\<DamageEvent\>                  |
+| onDeath         | CTChampionEventHandler\<DeathEvent\>                   |
+| onKnockback     | CTChampionEventHandler\<KnockBackEvent\>               |                                                                                               
+| canApply        | function(entity as EntityLiving) as bool               | Is run before the first time an entity obtains this affix (result is cached). Returns if this entity is allowed this affix |
+| compatibleWith  | function(affix IAffix) as bool                         | Run once on startup with every other IAffix (cached result). Prevents incompatible affixes from being applied to mobs      |
 
 
 And don't forget to!

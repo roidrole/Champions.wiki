@@ -1,6 +1,8 @@
 # Overview
 Documentation for adding custom Affixes to the game
 
+You can see the scripts used in testing [here](https://github.com/roidrole/Champions/tree/1.12.x/run/scripts)
+
 ## Functionality
 
 ### Events
@@ -21,7 +23,7 @@ Champions, by default, hook into a few of these events. Here is a list :
 Extra notes : 
 - For all events, the entity parameter is the champion entity, the cap is always the capability of this champion.
 - onAttack(ed) - get the target from event.getEntityLiving, the attacker from event.getSource.getTrueSource with the appropriate instanceOf checks.
-- You can choose between extendinding AffixBase and registering manually through EnumHelper.addEnum or creating a new AffixBuilder and editing public fields, calling register() once done.
+- You can choose between extending AffixBase and registering manually through EnumHelper.addEnum or creating a new AffixBuilder and editing public fields, calling register() once done.
 
 ### Storage
 Your affix may need persistent data. It will be stored in the mob'S NBT data. They are stored inside the Championship capability. 
