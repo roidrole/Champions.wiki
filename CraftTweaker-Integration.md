@@ -5,6 +5,7 @@ File Contents :
 - CraftTweaker API
 - Custom Affixes
 - IAffix
+- Affix-specific config
 - Old API
 
 # CraftTweaker API
@@ -93,6 +94,19 @@ Instance methods :
 | Any method of the builder | See above  | Executes the function set in the builder                           |
 | getTier                   | None       | returns the tier of this affix                                     |
 | getCategory               | None       | Returns a category string. Values are "attack", "defense" and "cc" |
+# Affix-specific
+
+## Infested
+
+### Import : 
+```ZenScript
+import mods.champion.affixes.Infested;
+```
+
+| Methods                | Parameters                                       | Description                                         |
+|------------------------|--------------------------------------------------|-----------------------------------------------------|
+| addParasiteOverride    | host as ILivingEntity, parasite as ILivingEntity | The specified host will have the specified parasite |
+| removeParasiteOverride | host as ILivingEntity                            | The specified host will have silverfish as parasite |
 
 # Old API
 API that was in Champions before v.1.0.11.11 kept for backward-compatibility sake
