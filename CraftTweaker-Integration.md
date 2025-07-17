@@ -75,6 +75,7 @@ And don't forget to!
 ```ZenScript
 m̀yAffix.register();
 ```
+And to set a localisation entry for champions.affix.[your_identifier_lowercase]
 
 # IAffix Class
 ## Import :
