@@ -9,7 +9,7 @@ File Contents :
 - Old API
 
 # CraftTweaker API
-API recommended for use in versions 1.0.11.11 and later
+API recommended for use in versions 1.1.0.0 and later
 
 ## Import : 
 ```ZenScript
@@ -91,16 +91,15 @@ Instance methods :
 | Method                    | Parameters | Description                                                        |
 |---------------------------|------------|--------------------------------------------------------------------|
 | getIdentifier             | None       | Get the identifier of this IAffix                                  |
-| Any method of the builder | See above  | Executes the function set in the builder                           |
 | getTier                   | None       | returns the tier of this affix                                     |
 | getCategory               | None       | Returns a category string. Values are "attack", "defense" and "cc" |
-# Affix-specific
+# Affix-specific config
 
 ## Infested
 
 ### Import : 
 ```ZenScript
-import mods.champion.affixes.Infested;
+import mods.champion.affixes.AffixInfested;
 ```
 
 | Methods                | Parameters                                       | Description                                         |
