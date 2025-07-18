@@ -105,13 +105,15 @@ Instance methods :
 import mods.champion.affixes.AffixInfested;
 ```
 
-| Methods                | Parameters                                       | Description                                         |
-|------------------------|--------------------------------------------------|-----------------------------------------------------|
-| addParasiteOverride    | host as ILivingEntity, parasite as ILivingEntity | The specified host will have the specified parasite |
-| removeParasiteOverride | host as ILivingEntity                            | The specified host will have silverfish as parasite |
+| Methods                | Parameters                                               | Description                                                    |
+|------------------------|----------------------------------------------------------|----------------------------------------------------------------|
+| addParasiteOverride    | host as IEntityDefinition, parasite as IEntityDefinition | The specified host will have the specified parasite            |
+| removeParasiteOverride | host as IEntityDefinition                                | The specified host will have silverfish as parasite            |
+| setDefaultParasite     | parasite as IEntityDefinition                            | Sets the default parasite mobs will use. Default is silverfish |
+If using any of these methods, you will want to add the parasites to config/champions/affix.json (or regenerate by deleting the file)
 
 # Old API
-API that was in Champions before v.1.0.11.11 kept for backward-compatibility sake
+API that was in Champions before v.1.1.0.0 kept for backward-compatibility sake
 
 ## Champion Mob Stages
 `mods.champions.addStage(String stage, String entity)`
